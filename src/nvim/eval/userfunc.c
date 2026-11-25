@@ -450,6 +450,12 @@ char *deref_func_name(const char *name, int *lenp, partial_T **const partialp, b
     *partialp = NULL;
   }
 
+  // A script without an item cannot contain a Funcref variable.
+  if (*lenp > 2 && name[0] == 's' && name[1] == ':'
+      && script_id_valid(current_sctx.sc_sid) && script_item(current_sctx.sc_sid) == NULL) {
+    return (char *)name;
+  }
+
   dictitem_T *const v = find_var(name, (size_t)(*lenp), NULL, no_autoload);
   if (v == NULL) {
     return (char *)name;

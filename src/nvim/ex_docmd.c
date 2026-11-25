@@ -7896,7 +7896,7 @@ char *eval_vars(char *src, const char *srcstart, size_t *usedlen, linenr_T *lnum
       break;
 
     case SPEC_SID:
-      if (current_sctx.sc_sid <= 0) {
+      if (!script_id_valid(current_sctx.sc_sid)) {
         *errormsg = _(e_usingsid);
         return NULL;
       }

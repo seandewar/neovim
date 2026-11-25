@@ -22,6 +22,7 @@
 #include "nvim/message.h"
 #include "nvim/mouse.h"
 #include "nvim/option_vars.h"
+#include "nvim/runtime.h"
 #include "nvim/strings.h"
 
 #include "keycode_names.generated.h"
@@ -754,7 +755,7 @@ char *replace_termcodes(const char *const from, const size_t from_len, char **co
       // for script-local user functions.
       // (room: 5 * 6 = 30 bytes; needed: 3 + <nr> + 1 <= 23)
       if (end - src >= 4 && STRNICMP(src, "<SID>", 5) == 0) {
-        if (sid_arg < 0 || (sid_arg == 0 && current_sctx.sc_sid <= 0)) {
+        if (sid_arg < 0 || (sid_arg == 0 && !script_id_valid(current_sctx.sc_sid))) {
           emsg(_(e_usingsid));
         } else {
           const scid_T sid = sid_arg != 0 ? sid_arg : current_sctx.sc_sid;

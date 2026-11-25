@@ -646,7 +646,7 @@ static char *fname_trans_sid(const char *const name, char *const fname_buf, char
   if (!eval_fname_sid(name)) {  // "<SID>" or "s:"
     fname_buf[fname_buflen] = NUL;
   } else {
-    if (current_sctx.sc_sid <= 0) {
+    if (!script_id_valid(current_sctx.sc_sid)) {
       *error = FCERR_SCRIPT;
     } else {
       fname_buflen += (size_t)snprintf(fname_buf + fname_buflen,
@@ -2135,7 +2135,7 @@ char *trans_function_name(char **pp, bool skip, int flags, funcdict_T *fdp, part
     if ((lv.ll_exp_name != NULL && eval_fname_sid(lv.ll_exp_name))
         || eval_fname_sid(*pp)) {
       // It's "s:" or "<SID>".
-      if (current_sctx.sc_sid <= 0) {
+      if (!script_id_valid(current_sctx.sc_sid)) {
         emsg(_(e_usingsid));
         goto theend;
       }
@@ -2193,7 +2193,7 @@ char *get_scriptlocal_funcname(char *funcname)
     return NULL;
   }
 
-  if (!SCRIPT_ID_VALID(current_sctx.sc_sid)) {
+  if (!script_id_valid(current_sctx.sc_sid)) {
     emsg(_(e_usingsid));
     return NULL;
   }
